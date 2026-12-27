@@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-3.0"
 TERMUX_PKG_MAINTAINER="@termux"
 TERMUX_PKG_GENERATE_REPOLOGY_METADATA=false
 TERMUX_PKG_VERSION="1.46.0+really1.45.0"
-TERMUX_PKG_REVISION=1
+TERMUX_PKG_REVISION=2
 TERMUX_PKG_SRCURL="https://github.com/termux/termux-tools/archive/refs/tags/v1.45.0.tar.gz"
 TERMUX_PKG_SHA256=1ae29b1b875d95cc626dae323b45a2ace759969862d96094b2fa6d13bffe20d2
 TERMUX_PKG_ESSENTIAL=true
@@ -24,6 +24,11 @@ TERMUX_PKG_RECOMMENDS="ed, dos2unix, inetutils, net-tools, patch, unzip"
 
 termux_step_pre_configure() {
 	autoreconf -vfi
+	# configure.ac only reads the app package name and paths from the environment and falls back to
+	# com.termux, so a fork with another TERMUX_APP__PACKAGE_NAME gets /data/data/com.termux hardcoded
+	# into pkg, login, chsh, motd.sh, the preinst script, etc. unless they are passed explicitly.
+	export TERMUX_APP_PACKAGE="$TERMUX_APP__PACKAGE_NAME" TERMUX_BASE_DIR="$TERMUX__ROOTFS" \
+		TERMUX_CACHE_DIR="$TERMUX__CACHE_DIR" TERMUX_PREFIX="$TERMUX__PREFIX" TERMUX_ANDROID_HOME="$TERMUX__HOME"
 }
 
 termux_step_post_make_install() {
