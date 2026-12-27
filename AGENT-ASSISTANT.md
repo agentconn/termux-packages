@@ -1,0 +1,17 @@
+# agent.assistant 的 termux-packages
+
+这是 [termux/termux-packages](https://github.com/termux/termux-packages) 的 fork，用来给「助手」安卓 App（包名 `agent.assistant`）
+编它的本机命令行用的软件包。和上游的区别只有：
+
+- `scripts/properties.sh` 里的 `TERMUX_APP__PACKAGE_NAME` 改成 `agent.assistant`（这是上游列为 fork 时可以改的变量），
+  于是 `$PREFIX` 是 `/data/data/agent.assistant/files/usr`；
+- 上游的 GitHub 工作流都删了：不用 GitHub Actions，编译在 agentconn/assistant 的流水线里，
+  用上游的编译镜像（ghcr.io/termux/package-builder）。
+
+这些包不是 Termux 官方发布的，也不能装进 Termux App。
+
+## 许可证
+
+照上游：每个包的编译脚本和补丁与那个包本身的许可证相同；`packages/` 等目录之外的构建框架是 Apache License 2.0。
+包本身各有许可证（GPL、MIT、BSD、Apache……），随包装在 `share/doc/<包名>/` 下。GPL 等要求公开源码的包，
+对应的源码就是这个仓库里的编译脚本、补丁，以及我们软件源 `src/` 下与每个版本一起发布的源码包。
