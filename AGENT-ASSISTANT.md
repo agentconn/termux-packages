@@ -6,7 +6,9 @@
 - `scripts/properties.sh` 里的 `TERMUX_APP__PACKAGE_NAME` 改成 `agent.assistant`（这是上游列为 fork 时可以改的变量），
   于是 `$PREFIX` 是 `/data/data/agent.assistant/files/usr`；
 - 上游的 GitHub 工作流都删了：不用 GitHub Actions，编译在 agentconn/assistant 的流水线里，
-  用上游的编译镜像（ghcr.io/termux/package-builder）。
+  用上游的编译镜像（ghcr.io/termux/package-builder）；
+- 上游的 recipe 在改了包名的 fork 里出问题的地方，各自一个提交（提交说明里写了原因），目前有：
+  - `packages/termux-tools/build.sh`：configure 只从环境变量读包名与路径、默认 com.termux，在 pre_configure 里显式传进去。
 
 这些包不是 Termux 官方发布的，也不能装进 Termux App。
 
