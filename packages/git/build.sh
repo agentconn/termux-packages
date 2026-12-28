@@ -19,7 +19,7 @@ ac_cv_snprintf_returns_bogus=no
 --with-curl
 --with-expat
 --with-shell=$TERMUX_PREFIX/bin/sh
---with-tcltk=$TERMUX_PREFIX/bin/wish
+--without-tcltk
 "
 # expat is only used by git-http-push for remote lock management over DAV, so disable:
 # NO_INSTALL_HARDLINKS to use symlinks instead of hardlinks (which does not work on Android M):
@@ -49,6 +49,11 @@ termux_step_make_install() {
 }
 
 termux_step_post_make_install() {
+	# No git-svn, gitk or git-gui here: they need the subversion perl bindings and tk, which pull X11, cairo,
+	# glib and gobject-introspection into a from-source build (see AGENT-ASSISTANT.md).
+	rm -rf "$TERMUX_PREFIX"/libexec/git-core/git-svn "$TERMUX_PREFIX"/share/perl5/Git/SVN "$TERMUX_PREFIX"/share/perl5/Git/SVN.pm
+	rm -f "$TERMUX_PREFIX"/share/man/man1/git-svn.1* "$TERMUX_PREFIX"/share/man/man1/gitk.1* \
+		"$TERMUX_PREFIX"/share/man/man1/git-gui.1* "$TERMUX_PREFIX"/share/man/man1/git-citool.1*
 	mkdir -p "$TERMUX_PREFIX/etc/bash_completion.d/"
 	cp "$TERMUX_PKG_SRCDIR/contrib/completion/git-completion.bash" \
 		"$TERMUX_PKG_SRCDIR/contrib/completion/git-prompt.sh" \
